@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCheck - Interactive UI Mockup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            min-height: 600px;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-subtitle {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .sidebar hr {
+            border: 1px solid rgba(255,255,255,0.3);
+            margin: 20px 0;
+        }
+
+        .nav-item {
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-item.active {
+            background: rgba(255,255,255,0.2);
+            font-weight: bold;
+        }
+
+        .sidebar-info {
+            margin-top: 40px;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 6px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            font-size: 13px;
+        }
+
+        .form-section {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .form-column {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .form-column h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .symptom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .symptom-checkbox {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .symptom-checkbox:hover {
+            background: #e7f3ff;
+            border-color: #667eea;
+        }
+
+        .symptom-checkbox.checked {
+            background: #e7f3ff;
+            border-color: #667eea;
+        }
+
+        .symptom-checkbox input {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .analyze-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .results-column {
+            display: none;
+        }
+
+        .results-column.active {
+            display: block;
+        }
+
+        .triage-card {
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .triage-card.urgent {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a3f 100%);
+        }
+
+        .triage-card.consult {
+            background: linear-gradient(135deg, #ffa94d 0%, #ff8c42 100%);
+        }
+
+        .triage-card.selfcare {
+            background: linear-gradient(135deg, #51cf66 0%, #37b24d 100%);
+        }
+
+        .triage-card h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .metrics-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .metric {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .result-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .result-section h3 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .result-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .result-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .result-list li {
+            padding: 8px 0;
+            font-size: 13px;
+            color: #555;
+            border-bottom: 1px solid #eee;
+        }
+
+        .result-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-notice {
+            background: #e8f4f8;
+            border-left: 4px solid #1f77b4;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .demo-note {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .feature-card h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .feature-card p {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .form-section {
+                grid-template-columns: 1fr;
+            }
+
+            .symptom-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-logo">🏥 MediCheck</div>
+            <div class="sidebar-subtitle">Rural Health AI</div>
+            <hr>
+            
+            <div class="nav-item active" onclick="switchTab('checker')">🔍 Symptom Checker</div>
+            <div class="nav-item" onclick="switchTab('history')">📊 History</div>
+            <div class="nav-item" onclick="switchTab('about')">ℹ️ About Project</div>
+            <div class="nav-item" onclick="switchTab('settings')">🛠️ Settings</div>
+            
+            <hr>
+            
+            <div class="sidebar-info">
+                <strong>Quick Info:</strong><br>
+                • ⚠️ Not a replacement for professional medical advice<br>
+                • 📱 Works offline<br>
+                • 💾 Uses local database
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Symptom Checker Tab -->
+            <div id="checker" class="tab-content active">
+                <div class="header">
+                    <h1>🏥 MediCheck - Symptom Assessment Tool</h1>
+                    <p>AI-Powered Health Triage for Rural Communities</p>
+                </div>
+
+                <div class="warning-box">
+                    ⚠️ <strong>Important:</strong> This tool provides general health information only and should not replace professional medical advice. Always consult a qualified healthcare provider for diagnosis and treatment.
+                </div>
+
+                <div class="form-section">
+                    <!-- Left: Input Form -->
+                    <div class="form-column">
+                        <h3>👤 Patient Information</h3>
+                        
+                        <div class="form-group">
+                            <label>Age (years)</label>
+                            <input type="number" value="35" min="0" max="120">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Sex</label>
+                            <select>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <h3 style="margin-top: 30px;">🩺 Symptoms</h3>
+                        <p style="font-size: 12px; color: #666; margin-bottom: 15px;">Select common symptoms:</p>
+
+                        <div class="symptom-grid">
+                            <div class="symptom-checkbox checked" onclick="this.classList.toggle('checked')">
+                                <input type="checkbox" checked>
+                                <span>Fever</span>
+                            </div>
+                            <div class="symptom-checkbox checked" onclick="this.classList.toggle('checked')">
+                                <input type="checkbox" checked>
+                                <span>Cough</span>
+                            </div>
+                            <div class="symptom-checkbox checked" onclick="this.classList.toggle('checked')">
+                                <input type="checkbox" checked>
+                                <span>Sore Throat</span>
+                            </div>
+                            <div class="symptom-checkbox" onclick="this.classList.toggle('checked')">
+                                <input type="checkbox">
+                                <span>Headache</span>
+                            </div>
+                            <div class="symptom-checkbox" onclick="this.classList.toggle('checked')">
+                                <input type="checkbox">
+                                <span>Fatigue</span>
+                            </div>
+                            <div class="symptom-checkbox" onclick="this.classList.toggle('checked')">
+                                <input type="checkbox">
+                                <span>Nausea</span>
+                            </div>
+                            <div class="symptom-checkbox" onclick="this.classList.toggle('checked')">
+                                <input type="checkbox">
+                                <span>Difficulty Breathing</span>
+                            </div>
+                            <div class="symptom-checkbox" onclick="this.classList.toggle('checked')">
+                                <input type="checkbox">
+                                <span>Chest Pain</span>
+                            </div>
+                        </div>
+
+                        <button class="analyze-btn" onclick="showResults()">🔍 Analyze Symptoms</button>
+                    </div>
+
+                    <!-- Right: Results -->
+                    <div class="form-column results-column" id="results">
+                        <h3>📋 Assessment Results</h3>
+
+                        <div class="triage-card consult">
+                            <h2>🟡 Consult a Doctor</h2>
+                        </div>
+
+                        <div class="metrics-row">
+                            <div class="metric">
+                                <div class="metric-value">85%</div>
+                                <div class="metric-label">Confidence Level</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">3</div>
+                                <div class="metric-label">Symptoms Analyzed</div>
+                            </div>
+                        </div>
+
+                        <div class="result-section">
+                            <h3>📝 Assessment</h3>
+                            <p class="result-text">Multiple respiratory symptoms detected that warrant professional medical evaluation. Your symptoms (Fever, Cough, Sore Throat) suggest a mild to moderate respiratory condition that should be assessed by a healthcare provider.</p>
+                        </div>
+
+                        <div class="result-section">
+                            <h3>❓ Follow-up Questions</h3>
+                            <ol class="result-list" style="list-style: decimal; padding-left: 20px;">
+                                <li>How long have you had these symptoms?</li>
+                                <li>What is your current body temperature?</li>
+                                <li>Have you had any recent travel or illness exposure?</li>
+                                <li>Are you currently taking any medications?</li>
+                            </ol>
+                        </div>
+
+                        <div class="result-section">
+                            <h3>💊 Recommendations</h3>
+                            <ul class="result-list">
+                                <li>✓ Schedule an appointment with a healthcare provider</li>
+                                <li>✓ Keep a symptom diary with timing and severity</li>
+                                <li>✓ Avoid self-medication - consult a doctor first</li>
+                                <li>✓ Contact your nearest health center or clinic</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-notice">
+                            <strong>⚠️ Important Notice:</strong> This assessment is generated for informational purposes only. It does not constitute medical advice. Always consult with a qualified healthcare provider for accurate diagnosis and treatment recommendations.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div id="history" class="tab-content">
+                <div class="header">
+                    <h1>📊 Assessment History</h1>
+                    <p>View all previous symptom assessments</p>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                        <thead style="background: #f8f9fa;">
+                            <tr>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Date</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Age</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Sex</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Symptoms</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Triage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 12px;">2024-12-15</td>
+                                <td style="padding: 12px;">35</td>
+                                <td style="padding: 12px;">Male</td>
+                                <td style="padding: 12px;">Fever, Cough, Sore Throat</td>
+                                <td style="padding: 12px;"><span style="background: #fff3cd; padding: 4px 8px; border-radius: 3px;">🟡 Consult</span></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 12px;">2024-12-14</td>
+                                <td style="padding: 12px;">28</td>
+                                <td style="padding: 12px;">Female</td>
+                                <td style="padding: 12px;">Headache, Fatigue</td>
+                                <td style="padding: 12px;"><span style="background: #d4edda; padding: 4px 8px; border-radius: 3px;">🟢 Self-Care</span></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px;">2024-12-13</td>
+                                <td style="padding: 12px;">52</td>
+                                <td style="padding: 12px;">Male</td>
+                                <td style="padding: 12px;">Chest Pain, Difficulty Breathing</td>
+                                <td style="padding: 12px;"><span style="background: #f8d7da; padding: 4px 8px; border-radius: 3px;">🚨 Urgent</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                    <div class="metric">
+                        <div class="metric-value">3</div>
+                        <div class="metric-label">Total Assessments</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">1</div>
+                        <div class="metric-label">Urgent Cases</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">38.3</div>
+                        <div class="metric-label">Average Age</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Tab -->
+            <div id="about" class="tab-content">
+                <div class="header">
+                    <h1>ℹ️ About MediCheck</h1>
+                    <p>Healthcare Innovation for Rural Communities</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;">
+                    <div>
+                        <h3 style="color: #333; margin-bottom: 15px;">🎯 Project Mission</h3>
+                        <p style="font-size: 13px; line-height: 1.6; color: #555;">
+                            MediCheck is designed to provide accessible, AI-powered health screening for rural and underserved communities in Nigeria, particularly in Bauchi and Jigawa states where access to medical professionals is limited.
+                        </p>
+                        <h4 style="color: #333; margin-top: 20px; margin-bottom: 10px;">Key Features</h4>
+                        <ul style="font-size: 13px; list-style-position: inside; color: #555;">
+                            <li>✓ AI-Powered Triage</li>
+                            <li>✓ Offline Capability</li>
+                            <li>✓ Local Data Storage</li>
+                            <li>✓ Multi-language Support</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 style="color: #333; margin-bottom: 15px;">💡 Impact for Rural Nigeria</h3>
+                        <h4 style="color: #d62728; margin-bottom: 10px;">Problem Statement</h4>
+                        <p style="font-size: 13px; line-height: 1.6; color: #555;">
+                            Rural communities in Northern Nigeria face limited access to healthcare professionals, long distances to medical facilities, high maternal and infant mortality rates, and delayed diagnosis due to inaccessibility.
+                        </p>
+                        <h4 style="color: #2ca02c; margin-top: 15px; margin-bottom: 10px;">Our Solution</h4>
+                        <ul style="font-size: 13px; list-style-position: inside; color: #555;">
+                            <li>✓ First-line screening</li>
+                            <li>✓ Saves time & money</li>
+                            <li>✓ Empowers communities</li>
+                            <li>✓ Data collection for policy</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-grid" style="margin-bottom: 30px;">
+                    <div class="feature-card">
+                        <h4>🌐 Offline-First</h4>
+                        <p>Works completely without internet connection using local SQLite database</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔒 Privacy-First</h4>
+                        <p>All data stored locally, no cloud transmission, HIPAA-ready architecture</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>💰 Zero-Cost</h4>
+                        <p>Free deployment on Streamlit Cloud, open-source, no subscriptions</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📱 Mobile-Ready</h4>
+                        <p>Works on phones, tablets, and any device with a browser</p>
+                    </div>
+                </div>
+
+                <h3 style="color: #333; margin-bottom: 15px;">🏆 OPay Innovation Challenge</h3>
+                <p style="font-size: 13px; line-height: 1.6; color: #555; margin-bottom: 15px;">
+                    This prototype was developed for the OPay Innovation Challenge, focusing on healthcare innovation, financial inclusion, social impact, and scalability for underserved communities in rural Nigeria.
+                </p>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings" class="tab-content">
+                <div class="header">
+                    <h1>🛠️ Settings & Configuration</h1>
+                    <p>Manage your MediCheck experience</p>
+                </div>
+
+                <h3 style="color: #333; margin: 20px 0;">🔌 Google AI Configuration</h3>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                    <p style="font-size: 13px; color: #555; line-height: 1.6; margin-bottom: 15px;">
+                        To enable advanced AI symptom analysis with Google Generative AI:
+                    </p>
+                    <ol style="font-size: 13px; color: #555; list-style-position: inside; line-height: 1.8;">
+                        <li><strong>Get API Key:</strong> Visit aistudio.google.com/app/apikey</li>
+                        <li><strong>Add to Streamlit:</strong> Create .streamlit/secrets.toml</li>
+                        <li><strong>Add Key:</strong> GOOGLE_API_KEY = "your-key-here"</li>
+                    </ol>
+                </div>
+
+                <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #ffc107;">
+                    <strong>Google AI Status:</strong> ✅ Configured
+                </div>
+
+                <h3 style="color: #333; margin: 30px 0;">💾 Database Management</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <button style="padding: 12px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: bold;">
+                        📊 View Database Stats
+                    </button>
+                    <button style="padding: 12px; background: #d62728; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: bold;">
+                        🗑️ Clear History
+                    </button>
+                </div>
+
+                <h3 style="color: #333; margin: 30px 0;">ℹ️ Version Information</h3>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; font-size: 13px; color: #555;">
+                    <p><strong>MediCheck Version:</strong> 1.0.0</p>
+                    <p><strong>Build Date:</strong> December 2024</p>
+                    <p><strong>Database:</strong> SQLite 3</p>
+                    <p><strong>Framework:</strong> Streamlit 1.28+</p>
+                </div>
+            </div>
+
+            <div class="demo-note">
+                💡 This is an interactive mockup. Click tabs in the sidebar to explore different sections. Click symptom checkboxes and use the Analyze button to see results.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Mark nav item as active
+            event.target.classList.add('active');
+        }
+
+        function showResults() {
+            document.getElementById('results').classList.add('active');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>
