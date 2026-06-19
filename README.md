@@ -407,9 +407,9 @@ MIT License - Free for educational and commercial use
 ## 👥 Team
 
 **MediCheck Development Team**
-- Lead Developer: [Your Name]
-- Healthcare Advisor: [Domain Expert]
-- UX Designer: [Designer Name]
+- Lead Developer: [ALHAJI MUSA ADAMU]
+- Healthcare Advisor: [MOHAMMED HASSAN MODIBBO]
+- UX Designer: [SOLOMON MOSES]
 
 ---
 
@@ -419,7 +419,7 @@ MIT License - Free for educational and commercial use
 - 📖 Read the [Deployment Guide](DEPLOYMENT_GUIDE.md)
 - 🤔 Check [Troubleshooting](DEPLOYMENT_GUIDE.md#troubleshooting)
 - 💬 Open an issue on GitHub
-- 📧 Email: support@medicheck.app
+- 📧 Email: MOSESSOLOMON555@GMAIL.COM
 
 ### External Resources
 - [Streamlit Docs](https://docs.streamlit.io)
@@ -459,7 +459,7 @@ MIT License - Free for educational and commercial use
 
 **Built with ❤️ for rural communities**
 
-*Last updated: December 2024*
+*Last updated: June 2026*
 *Version: 1.0.0*
 
 </div>
